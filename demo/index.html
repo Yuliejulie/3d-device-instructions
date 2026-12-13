@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Практикум · 3D-инструкции</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scene.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="brand">◈ &nbsp; Практикум</p>
+      <h1>3D-инструкции</h1>
+      <p>Подключите роутер или настройте охлаждение в учебной сцене.</p>
+    </header>
+    <nav aria-label="Выбор модели">
+      <button data-model="router" aria-pressed="false"><small>Wi-Fi роутер</small>TP-Link Archer AX55<small>US · V4.0</small></button>
+      <button data-model="ac" aria-pressed="false"><small>Оконный кондиционер</small>LG LW6012ER<small>US · 115 В / 60 Гц</small></button>
+    </nav>
+    <p id="prompt">Выберите модель</p>
+    <section id="workspace" hidden aria-labelledby="model">
+      <h2 id="model"></h2>
+      <div class="layout">
+        <div class="viewer">
+          <div class="scene">
+            <canvas width="820" height="510" aria-hidden="true"></canvas>
+            <div class="scene-top"><span id="view"></span></div>
+            <div id="targets" role="group" aria-label="Действия в сцене"></div>
+            <div id="simulation" hidden></div>
+          </div>
+          <div class="tools">
+            <button id="rotate-left" aria-label="Повернуть влево">↶</button>
+            <button id="rotate-right" aria-label="Повернуть вправо">↷</button>
+            <button id="reset">Вернуть ракурс</button>
+            <button id="replay">Повторить действие</button>
+            <label><input id="static" type="checkbox"> Без анимации</label>
+          </div>
+          <p id="replay-note" role="status"></p>
+        </div>
+        <section class="card">
+          <div class="counter"><span id="counter"></span><span id="completed"></span></div>
+          <progress id="progress" max="3" value="0" aria-label="Выполнено шагов"></progress>
+          <h3 id="step-title" tabindex="-1"></h3>
+          <p id="instruction"></p>
+          <div id="feedback" role="status" aria-atomic="true"></div>
+          <p id="reading"></p>
+          <div id="actions" class="actions"></div>
+          <details id="practice"><summary>Проверить ошибку</summary><div id="variants" class="actions"></div></details>
+          <div class="navigation">
+            <button id="back">Назад</button>
+            <button id="next">Далее</button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <footer><a href="../docs/06-local-demo.md">Отчёт о проверке</a></footer>
+  </main>
+</body>
+</html>
